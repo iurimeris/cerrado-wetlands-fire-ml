@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "Campos Alagados e Áreas Pantanosas como Bioindicadores de Perigo de Incêndio no Cerrado: Uma Abordagem de Machine Learning"
+authors:
+  - family-names: "Meris"
+    given-names: "Iuri Gabriel"
+  - family-names: "Hahn"
+    given-names: "Heloisa Cristine"
+  - family-names: "Viera"
+    given-names: "Celso Voos"
+year: 2026
+repository-code: "https://github.com/iurimeris/cerrado-wetlands-fire-ml"
+url: "https://github.com/iurimeris/cerrado-wetlands-fire-ml"

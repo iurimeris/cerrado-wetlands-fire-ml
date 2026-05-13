@@ -1,41 +1,51 @@
-# Campos Alagados e Areas Pantanosas como Bioindicadores de Perigo de Incendio no Cerrado
+# Campos Alagados e Áreas Pantanosas como Bioindicadores de Perigo de Incêndio no Cerrado
 
-Este projeto organiza o pipeline de dados e modelos do estudo de Iuri Gabriel Meris, Heloisa Cristine Hahn e Celso Voos Viera sobre campos alagados e areas pantanosas como bioindicadores de perigo de incendio no Cerrado. O estudo utiliza NDVI e Temperatura da Superficie Terrestre (LST) como variaveis-chave, com dados mensais de 20 pontos amostrais em Formacao Pantanosa entre fevereiro de 2000 e dezembro de 2023. Foram avaliados modelos de Regressao Linear Simples, Regressao Linear Multipla e K-Nearest Neighbors Regressor (KNN), com destaque para o KNN (k = 9), que atingiu R2 = 0,8135 no conjunto de teste.
+**Repositório:** `cerrado-wetlands-fire-ml`
+
+Machine learning pipeline using NDVI, LST and burned-area data to evaluate wetland formations as fire-danger bioindicators in the Brazilian Cerrado.
+
+Este projeto organiza o pipeline de dados e modelos do estudo de Iuri Gabriel Meris, Heloisa Cristine Hahn e Celso Voos Viera sobre campos alagados e áreas pantanosas como bioindicadores de perigo de incêndio no Cerrado. O estudo utiliza NDVI e Temperatura da Superfície Terrestre (LST) como variáveis-chave, com dados mensais de 20 pontos amostrais em Formação Pantanosa entre fevereiro de 2000 e dezembro de 2023. Foram avaliados modelos de Regressão Linear Simples, Regressão Linear Múltipla e K-Nearest Neighbors Regressor (KNN), com destaque para o KNN (k = 9), que atingiu R² = 0,8135 no conjunto de teste.
+
+## Disponibilidade
+
+O código, notebooks e dados processados estão disponíveis em:
+
+https://github.com/iurimeris/cerrado-wetlands-fire-ml
 
 ## Estrutura
 
 ```text
 .
-├── README.md
-├── requirements.txt
-├── .gitignore
-├── _INVENTORY.md
-├── _PATHS_TO_REFACTOR.md
-├── _REORG_REPORT.md
-├── data/
-│   ├── raw/
-│   │   ├── lst/
-│   │   ├── mapbiomas/
-│   │   ├── satveg/
-│   │   └── temp_precp/
-│   ├── processed/
-│   └── README.md
-├── docs/
-│   ├── artigo_final.pdf
-│   └── metodologia.md
-├── notebooks/
-│   ├── 01_formatacao.ipynb
-│   ├── 02_regressoes_correlacao.ipynb
-│   ├── 03_knn_regressor.ipynb
-│   └── archive/
-├── outputs/
-│   ├── figures/
-│   └── tables/
-├── src/
-│   ├── controller/
-│   ├── service/
-│   └── utils/
-└── archive/
+|-- README.md
+|-- requirements.txt
+|-- .gitignore
+|-- _INVENTORY.md
+|-- _PATHS_TO_REFACTOR.md
+|-- _REORG_REPORT.md
+|-- data/
+|   |-- raw/
+|   |   |-- lst/
+|   |   |-- mapbiomas/
+|   |   |-- satveg/
+|   |   `-- temp_precp/
+|   |-- processed/
+|   `-- README.md
+|-- docs/
+|   |-- artigo_final.pdf
+|   `-- metodologia.md
+|-- notebooks/
+|   |-- 01_formatacao.ipynb
+|   |-- 02_regressoes_correlacao.ipynb
+|   |-- 03_knn_regressor.ipynb
+|   `-- archive/
+|-- outputs/
+|   |-- figures/
+|   `-- tables/
+|-- src/
+|   |-- controller/
+|   |-- service/
+|   `-- utils/
+`-- archive/
 ```
 
 ## Como reproduzir
@@ -47,7 +57,7 @@ python -m venv .venv
 .venv\Scripts\activate
 ```
 
-2. Instalar dependencias:
+2. Instalar dependências:
 
 ```bash
 pip install -r requirements.txt
@@ -61,27 +71,27 @@ notebooks/02_regressoes_correlacao.ipynb
 notebooks/03_knn_regressor.ipynb
 ```
 
-Nota: a reorganizacao preservou a logica original. Alguns notebooks ainda contem caminhos hardcoded antigos, como `formatado\DADOS_FINAL_normalizado.csv`; esses pontos estao listados em `_PATHS_TO_REFACTOR.md` e devem ser ajustados em uma refatoracao posterior.
+Nota: a reorganização preservou a lógica original. Alguns notebooks ainda contêm caminhos hardcoded antigos, como `formatado\DADOS_FINAL_normalizado.csv`; esses pontos estão listados em `_PATHS_TO_REFACTOR.md` e devem ser ajustados em uma refatoração posterior.
 
 ## Como estender com dados recentes
 
-Coloque novos CSVs brutos em `data/raw/`, mantendo a separacao por fonte: `satveg/` para NDVI, `lst/` para LST, `mapbiomas/` para area queimada e `temp_precp/` para temperatura/precipitacao. Depois, rode `notebooks/01_formatacao.ipynb` para reprocessar os dados e gerar os arquivos em `data/processed/`.
+Coloque novos CSVs brutos em `data/raw/`, mantendo a separação por fonte: `satveg/` para NDVI, `lst/` para LST, `mapbiomas/` para área queimada e `temp_precp/` para temperatura/precipitação. Depois, rode `notebooks/01_formatacao.ipynb` para reprocessar os dados e gerar os arquivos em `data/processed/`.
 
-Ao incluir 2024 ou anos posteriores, reavalie o split temporal. O cutoff atual usado no KNN e descrito no artigo e `2016-10-01`, resultando em 200 observacoes de treino e 87 de teste para o periodo fevereiro/2000 a dezembro/2023. Com novos meses, o tamanho do teste mudara e pode ser necessario redefinir a estrategia de validacao.
+Ao incluir 2024 ou anos posteriores, reavalie o split temporal. O cutoff atual usado no KNN e descrito no artigo é `2016-10-01`, resultando em 200 observações de treino e 87 de teste para o período fevereiro/2000 a dezembro/2023. Com novos meses, o tamanho do teste mudará e pode ser necessário redefinir a estratégia de validação.
 
-## Variaveis-chave
+## Variáveis-chave
 
-- `ndvi`: Indice de Vegetacao por Diferenca Normalizada, derivado do SATVeg/MOD13Q1.
-- `lst`: Temperatura da Superficie Terrestre, derivada do MODIS MOD11A2 via Google Earth Engine.
-- `area_queima_cerrado`: area queimada mensal agregada, baseada no MapBiomas Fogo Colecao 3.
+- `ndvi`: Índice de Vegetação por Diferença Normalizada, derivado do SATVeg/MOD13Q1.
+- `lst`: Temperatura da Superfície Terrestre, derivada do MODIS MOD11A2 via Google Earth Engine.
+- `area_queima_cerrado`: área queimada mensal agregada, baseada no MapBiomas Fogo Coleção 3.
 
 ## Modelos e resultados principais
 
-- Regressao Linear Simples com NDVI: R2 = 0,575.
-- Regressao Linear Simples com LST: R2 = 0,667.
-- Regressao Linear Multipla com NDVI + LST: R2 = 0,696 no conjunto completo; R2 = 0,7437 no teste cronologico.
-- KNN Regressor com NDVI + LST, k = 9: R2 = 0,8135 no teste cronologico.
+- Regressão Linear Simples com NDVI: R² = 0,575.
+- Regressão Linear Simples com LST: R² = 0,667.
+- Regressão Linear Múltipla com NDVI + LST: R² = 0,696 no conjunto completo; R² = 0,7437 no teste cronológico.
+- KNN Regressor com NDVI + LST, k = 9: R² = 0,8135 no teste cronológico.
 
-## Citacao
+## Citação
 
-MERIS, Iuri Gabriel; HAHN, Heloisa Cristine; VIERA, Celso Voos. Campos Alagados e Areas Pantanosas como bioindicadores de Perigo de Incendio no Cerrado: Uma Abordagem de Machine Learning. 2026.
+MERIS, Iuri Gabriel; HAHN, Heloisa Cristine; VIERA, Celso Voos. Campos Alagados e Áreas Pantanosas como bioindicadores de Perigo de Incêndio no Cerrado: Uma Abordagem de Machine Learning. 2026.
